@@ -1,0 +1,72 @@
+﻿:root {
+    --bg: #f4f5f7;
+    --card: #fff;
+    --text: #000000;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top,0px);
+    padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="light"]) {
+        --bg: #15181d;
+        /*        --card: #1f242b;*/
+        --text: #000000;
+        color-scheme: light;
+    }
+}
+
+:root[data-theme="light"] {
+    /*    --bg: #15181d;*/
+    /*    --card: #1f242b;*/
+    --text: #000000;
+    /*    color-scheme: dark;*/
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: system-ui,sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+h1 {
+    font-size: 20px;
+    margin: 0 0 16px;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+}
+
+.card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+    .card.wide {
+        grid-column: 1/-1;
+    }
+
+.box {
+    position: relative;
+    height: 280px;
+}
+
+html:has(#html-dashboard),
+body:has(#html-dashboard) {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#html-dashboard {
+    width: 100%;
+    overflow: visible;
+}
